@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPIMART | Online Shopping</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#111827;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:bold;color:#fbbf24}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{background:linear-gradient(120deg,#111827,#374151);color:white;padding:75px 7%;text-align:center}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{color:#ddd;margin-bottom:25px}
+.btn{background:#fbbf24;color:#111;padding:13px 25px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;display:inline-block}
+.search{padding:25px;text-align:center}
+.search input{width:90%;max-width:500px;padding:14px;border:1px solid #ddd;border-radius:7px}
+.heading{text-align:center;margin:30px 0;font-size:28px}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px}
+.categories button{padding:12px 20px;border:0;border-radius:20px;background:#e5e7eb;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;padding:20px 6%}
+.card{background:white;border-radius:10px;padding:15px;text-align:center;box-shadow:0 3px 12px #00000012}
+.product-img{height:150px;background:#eef0f4;display:flex;align-items:center;justify-content:center;font-size:65px;border-radius:8px;margin-bottom:15px}
+.card h3{margin:10px}
+.price{color:#059669;font-weight:bold;font-size:20px;margin:12px}
+.card button{background:#111827;color:white;border:0;padding:12px;width:100%;border-radius:5px;cursor:pointer}
+footer{background:#111827;color:white;text-align:center;padding:35px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHOPIMART</div>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>WELCOME TO SHOPIMART</h1>
+<p>Your One-Stop Online Shopping Destination</p>
+<a href="#products" class="btn">SHOP NOW</a>
+</section>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search products..." oninput="searchProducts()">
+</div>
+
+<h2 class="heading">Shop By Category</h2>
+<div class="categories">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Fashion')">Fashion</button>
+<button onclick="filter('Electronics')">Electronics</button>
+<button onclick="filter('Accessories')">Accessories</button>
+</div>
+
+<h2 class="heading" id="products">Featured Products</h2>
+<div class="products" id="productList"></div>
+
+<footer id="contact">
+<h2>SHOPIMART</h2>
+<p>Quality Products | Best Shopping Experience</p>
+<p>WhatsApp: 03294514386</p>
+<p>© 2026 SHOPIMART. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products=[
+{name:"Stylish T-Shirt",price:1200,cat:"Fashion",icon:"👕"},
+{name:"Premium Shoes",price:3500,cat:"Fashion",icon:"👟"},
+{name:"Smart Watch",price:2800,cat:"Electronics",icon:"⌚"},
+{name:"Wireless Headphones",price:2200,cat:"Electronics",icon:"🎧"},
+{name:"Travel Bag",price:1800,cat:"Accessories",icon:"🎒"},
+{name:"Sunglasses",price:900,cat:"Accessories",icon:"🕶️"}
+];
+
+function showProducts(items){
+document.getElementById("productList").innerHTML=items.map(p=>`
+<div class="card">
+<div class="product-img">${p.icon}</div>
+<h3>${p.name}</h3>
+<p>${p.cat}</p>
+<div class="price">Rs. ${p.price}</div>
+<button onclick="order('${p.name}',${p.price})">Order on WhatsApp</button>
+</div>`).join("");
+}
+
+function filter(category){
+showProducts(category==="All"?products:products.filter(p=>p.cat===category));
+}
+
+function searchProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+showProducts(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+
+function order(name,price){
+let msg=`Hello SHOPIMART! I want to order ${name}. Price: Rs. ${price}`;
+window.open("https://wa.me/923294514386?text="+encodeURIComponent(msg),"_blank");
+}
+
+showProducts(products);
+</script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyDA0CO2-ueakEH_S1px-BuPLvHlc0aat6s",
+  authDomain: "shopimart-19f07.firebaseapp.com",
+  projectId: "shopimart-19f07",
+  storageBucket: "shopimart-19f07.firebasestorage.app",
+  messagingSenderId: "984437343125",
+  appId: "1:984437343125:web:05d9038aceb9ed7acd2c9c";
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDA0CO2-ueakEH_S1px-BuPLvHlc0aat6s",
+  authDomain: "shopimart-19f07.firebaseapp.com",
+  projectId: "shopimart-19f07",
+  storageBucket: "shopimart-19f07.firebasestorage.app",
+  messagingSenderId: "984437343125",
+  appId: "1:984437343125:web:05d9038aceb9ed7acd2c9c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+    async function showProducts() {
+  const container = document.getElementById("productList");
+
+  try {
+    const snapshot = await getDocs(collection(db, "products"));
+
+    container.innerHTML = "";
+
+    snapshot.forEach(item => {
+      const p = item.data();
+
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const name = document.createElement("h3");
+      name.textContent = p.name;
+
+      const price = document.createElement("p");
+      price.textContent = "Rs. " + p.price;
+
+      card.append(name, price);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    container.textContent = "Products load nahi ho sake.";
+  }
+}
+
+showProducts();
+  </script>
+</body>
+</html>

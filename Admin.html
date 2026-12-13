@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPIMART Admin</title>
+<style>
+body{font-family:Arial;background:#f3f4f6;margin:0;padding:20px}
+.container{max-width:650px;margin:auto;background:white;padding:20px;border-radius:12px}
+h1{color:#222;text-align:center}
+input,button{width:100%;padding:13px;margin:7px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:7px}
+button{background:#111;color:white;font-weight:bold;cursor:pointer}
+.product{border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:8px}
+.actions{display:flex;gap:8px}
+.actions button{width:50%}
+#panel{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>SHOPIMART ADMIN</h1>
+
+<div id="login">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<<button id="loginBtn">Login</button>>
+<p id="loginMsg"></p>
+</div>
+
+<div id="panel">
+<h3>Manage Products</h3>
+<input <input id="pname" placeholder="Product Name">
+
+<input id="price" type="number" placeholder="Price">
+
+<input id="category" placeholder="Category">
+
+<input id="image" placeholder="Image URL (optional)">
+
+<textarea id="description"
+placeholder="Write Product Description"
+style="width:100%; padding:13px; margin:7px 0; box-sizing:border-box; border:1px solid #ccc; border-radius:7px; min-height:100px;">
+</textarea>
+
+<button id="saveBtn">Add Product</button>)">
+<button id="saveBtn">Add Product</button>
+<button id="logoutBtn">Logout</button>
+<h3>All Products</h3>
+<div id="products"></div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDA0CO2-ueakEH_S1px-BuPLvHlc0aat6s",
+  authDomain: "shopimart-19f07.firebaseapp.com",
+  projectId: "shopimart-19f07",
+  storageBucket: "shopimart-19f07.firebasestorage.app",
+  messagingSenderId: "984437343125",
+  appId: "1:984437343125:web:05d9038aceb9ed7acd2c9c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let editingId = null;
+
+$("loginBtn").onclick = async () => {
+ try {
+  await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+  $("loginMsg").textContent = "";
+ } catch(e) {
+  $("loginMsg").textContent = "Login error: " + e.message;
+ }
+};
+
+onAuthStateChanged(auth, async user => {
+ if(user) {
+  $("login").style.display = "none";
+  $("panel").style.display = "block";
+  await loadProducts();
+ } else {
+  $("login").style.display = "block";
+  $("panel").style.display = "none";
+ }
+});
+
+$("saveBtn").onclick = async () => {
+ const name=$("pname").value.trim();
+ const price=Number($("price").value);
+ const category=$("category").value.trim();
+ const image=$("image").value.trim();
+
+ if(!name || !price || !category) {
+  alert("Name, price aur category zaroor bharein");
+  return;
+ }
+
+ try {
+  const data={name,price,category,image};
+  if(editingId) {
+   await updateDoc(doc(db,"products",editingId),data);
+   editingId=null;
+   $("saveBtn").textContent="Add Product";
+  } else {
+   await addDoc(collection(db,"products"),data);
+  }
+  $("pname").value="";
+  $("price").value="";
+  $("category").value="";
+  $("image").value="";
+  await loadProducts();
+  alert("Product saved!");
+ } catch(e) { alert(e.message); }
+};
+
+async function loadProducts() {
+ const snap=await getDocs(collection(db,"products"));
+ $("products").innerHTML="";
+ snap.forEach(item=>{
+  const p=item.data();
+  const div=document.createElement("div");
+  div.className="product";
+  const heading=document.createElement("b");
+  heading.textContent=p.name||"Unnamed";
+  const details=document.createElement("p");
+  details.textContent="Rs. "+(p.price||0)+" | "+(p.category||"");
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>{
+   $("pname").value=p.name||"";
+   $("price").value=p.price||"";
+   $("category").value=p.category||"";
+   $("image").value=p.image||"";
+   editingId=item.id;
+   $("saveBtn").textContent="Update Product";
+   window.scrollTo(0,0);
+  };
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.onclick=async()=>{
+   if(confirm("Delete this product?")){
+    await deleteDoc(doc(db,"products",item.id));
+    await loadProducts();
+   }
+  };
+  actions.append(edit,del);
+  div.append(heading,details,actions);
+  $("products").append(div);
+ });
+}
+$("logoutBtn").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
