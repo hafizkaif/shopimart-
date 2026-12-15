@@ -4,6 +4,7 @@
   "short_name": "SHOPIMART",
   "start_url": "./index.html",
   "display": "standalone",
+  "scope": "./",
   "background_color": "#ffffff",
   "theme_color": "#111827",
   "description": "SHOPIMART Online Shopping"
