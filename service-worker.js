@@ -1,6 +1,4 @@
-
-
-const CACHE_NAME = "shopimart-v1";
+const CACHE_NAME = "shopimart-v2";
 
 const FILES_TO_CACHE = [
   "./",
